@@ -1,0 +1,33 @@
+=== Сквозной сценарий: документ с требованием → LLM → MCP → BIM ===
+MCP-сервер: bim-mcp v1.27.0
+Инструментов доступно: 8
+
+→ LLM вызывает list_models({})
+← {"tool": "list_models", "model": null, "generated_at": "2026-12-19T09:39:56Z", "params": {}, "data": {"models": [{"name"…
+→ LLM вызывает get_model_info({"model":"demo_building.ifc"})
+← {"tool": "get_model_info", "model": "demo_building.ifc", "generated_at": "2026-12-19T09:39:56Z", "params": {"model": "de…
+→ LLM вызывает get_spatial_structure({"model":"demo_building.ifc"})
+← {"tool": "get_spatial_structure", "model": "demo_building.ifc", "generated_at": "2026-12-19T09:39:57Z", "params": {"mode…
+→ LLM вызывает calculate_quantities({"model":"demo_building.ifc","ifc_class":"IfcSpace","storey":"Этаж 3"})
+← {"tool": "calculate_quantities", "model": "demo_building.ifc", "generated_at": "2026-12-19T09:39:58Z", "params": {"model…
+
+=== ИТОГОВЫЙ ДОКУМЕНТ (артефакт LLM) ===
+
+# Ведомость помещений этажа 3
+
+| № помещения | Назначение | Площадь (м²) | Высота (м) | Объём (м³) |
+|-------------|------------|--------------|------------|------------|
+| 301 | Офис директора | 30.0 | 3.3 | 99.0 |
+| 302 | Приёмная | 20.0 | 3.3 | 66.0 |
+| 303 | Переговорная | 30.0 | 3.3 | 99.0 |
+| 304 | Офис | 32.0 | 3.3 | 105.6 |
+| 305 | Коридор | 56.64 | 3.3 | 186.91 |
+| 306 | Архив | 17.0 | 3.3 | 56.1 |
+| 307 | Санузел | 13.6 | 3.3 | 44.88 |
+| 308 | Лестница | 15.64 | 3.3 | 51.61 |
+| **Итого** | | **214.88** | **26.4** | **709.1** |
+
+Общее количество помещений: 8
+
+**Источник данных:** demo_building.ifc  
+**Дата формирования:** 2026-12-19
